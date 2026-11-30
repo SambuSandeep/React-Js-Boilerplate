@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { hasAnyRole } from './permissions';
-import type { User } from './types';
+import { hasAnyRole } from '@/features/auth/permissions';
+import type { User } from '@/features/auth/types';
 
 const user: User = { id: '1', name: 'Ann', email: 'a@x.com', role: ['user'] };
 

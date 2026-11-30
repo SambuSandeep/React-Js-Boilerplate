@@ -14,7 +14,9 @@
     "typecheck": "tsc -b",
     "test": "vitest",
     "test:run": "vitest run",
-    "prepare": "husky"
+    "prepare": "husky",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "lint-staged": {
     "*.{ts,tsx,js}": [
@@ -85,10 +87,26 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "storybook": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-vitest": "^10.6.9",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-mcp": "^10.6.9",
+    "eslint-plugin-storybook": "^10.6.9",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "playwright": "latest"
   },
   "engines": {
     "node": ">=20",
     "npm": ">=10"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

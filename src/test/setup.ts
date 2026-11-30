@@ -5,7 +5,7 @@ import { afterAll, afterEach, beforeAll } from 'vitest';
 
 import { useAuthStore } from '@/features/auth/store';
 
-import { server } from './server';
+import { server } from '@/mocks/server';
 
 // jsdom has no matchMedia; ThemeProvider and useMediaQuery need it
 Object.defineProperty(window, 'matchMedia', {
@@ -22,7 +22,11 @@ Object.defineProperty(window, 'matchMedia', {
   }),
 });
 
-beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
+beforeAll(() => {
+  server.listen({
+    onUnhandledFrame: 'error',
+  });
+});
 
 afterEach(() => {
   cleanup();
@@ -31,4 +35,6 @@ afterEach(() => {
   localStorage.clear();
 });
 
-afterAll(() => server.close());
+afterAll(() => {
+  server.close();
+});

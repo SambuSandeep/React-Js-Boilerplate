@@ -4,10 +4,10 @@ import { http, HttpResponse } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
 
 import { useAuthStore } from '@/features/auth/store';
-import { server } from '@/test/server';
+import { server } from '@/mocks/server';
 import { renderWithProviders } from '@/test/test-utils';
 
-import { LoginForm } from './LoginForm';
+import { LoginForm } from '@/features/auth/components/LoginForm';
 
 const LOGIN_URL = 'http://localhost:3000/api/auth/login';
 
