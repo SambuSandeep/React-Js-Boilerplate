@@ -6,29 +6,43 @@ const STORAGE_KEY = 'theme';
 function getStoredTheme(): Theme {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
-    if (value && ['light', 'dark', 'system'].includes(value)) return value as Theme;
+    if (value && ['light', 'dark', 'system'].includes(value)) {
+      return value as Theme;
+    }
   } catch (error) {
     console.error(error);
   }
+
   return 'system';
 }
 
 function applyTheme(theme: Theme) {
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
   const isDark = theme === 'dark' || (theme === 'system' && prefersDark);
+
   document.documentElement.classList.toggle('dark', isDark);
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getStoredTheme);
+export function ThemeProvider({
+  children,
+  initialTheme,
+}: {
+  children: ReactNode;
+  initialTheme?: Theme;
+}) {
+  const [theme, setThemeState] = useState<Theme>(() => initialTheme ?? getStoredTheme());
 
   useEffect(() => {
     applyTheme(theme);
+
     if (theme !== 'system') return;
 
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => applyTheme('system');
+
     media.addEventListener('change', onChange);
+
     return () => media.removeEventListener('change', onChange);
   }, [theme]);
 
@@ -39,8 +53,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         try {
           localStorage.setItem(STORAGE_KEY, next);
         } catch {
-          // ignore storage errors
+          // Ignore storage errors
         }
+
         setThemeState(next);
       },
     }),

@@ -1,21 +1,42 @@
+import '../src/styles/index.css';
+
 import type { Preview } from '@storybook/react-vite';
 
+import { ThemeProvider } from '../src/components/theme/ThemeProvider';
+import type { Theme } from '../src/components/theme/theme-context';
+
 const preview: Preview = {
-  parameters: {
-    controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
+  globalTypes: {
+    theme: {
+      description: 'Global theme',
+      toolbar: {
+        title: 'Theme',
+        icon: 'circlehollow',
+        items: [
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
+          { value: 'system', title: 'System' },
+        ],
+        dynamicTitle: true,
       },
     },
-
-    a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
-      test: 'todo',
-    },
   },
+
+  initialGlobals: {
+    theme: 'light',
+  },
+
+  decorators: [
+    (Story, context) => {
+      const theme = context.globals.theme as Theme;
+
+      return (
+        <ThemeProvider key={theme} initialTheme={theme}>
+          <Story />
+        </ThemeProvider>
+      );
+    },
+  ],
 };
 
 export default preview;
